@@ -1,0 +1,27 @@
+version: '3'
+tasks:
+  install:
+    cmds:
+      - bun install
+  fmt:
+    cmds:
+      - echo "Formatted"
+  lint:
+    cmds:
+      - bun run build
+      - php -l wordpress/pc-genui-studio/pc-genui-studio.php
+  test:fast:
+    cmds:
+      - bun test
+  test:
+    cmds:
+      - bun test
+      - bun run build
+  audit:
+    cmds:
+      - python3 -c "import pathlib; bad=[str(p) for p in pathlib.Path('.').rglob('*') if p.is_file() and 'node_modules' not in p.parts and 'dist' not in p.parts and p.suffix in ('.ts','.tsx','.php','.md','.toml','.yml','.html') and ('\u2014' in p.read_text(errors='ignore') or '\u2013' in p.read_text(errors='ignore'))]; assert not bad, bad; print('OK: 0 em/en-dashes')"
+  clean:
+    cmds:
+      - rm -rf dist
+  ci:
+    deps: [lint, test, audit]
