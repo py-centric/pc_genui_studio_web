@@ -200,3 +200,275 @@ export function calculateLoanPayment(input: CalculatorInput): CalculatorOutput {
     totalCostCents: totalPaidCents,
   };
 }
+
+// New types for the executive redesign
+export type PresetId = 'sa-sme-solar-loan' | 'popia-compliance' | 'afrihost-tiered-saas';
+
+export interface PresetConfig {
+  id: PresetId;
+  name: string;
+  description: string;
+  calculatorInput: CalculatorInput;
+  quoteRows: QuoteRow[];
+  kpiOverrides?: Partial<ExecutiveKPIData>;
+}
+
+export interface ExecutiveKPIData {
+  monthlyInstallment: KPICardData;
+  totalRepayable: KPICardData;
+  effectiveApr: KPICardData;
+  eskomSavings5Year: KPICardData;
+}
+
+export interface AmortizationRow {
+  month: number;
+  openingBalanceCents: number;
+  principalCents: number;
+  interestCents: number;
+  closingBalanceCents: number;
+  status: 'current' | 'completed' | 'pending';
+}
+
+export interface AmortizationSchedule {
+  rows: AmortizationRow[];
+  totalPrincipalCents: number;
+  totalInterestCents: number;
+}
+
+export interface SchemaValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface ComponentTreeNode {
+  id: string;
+  type: ComponentType;
+  title: string;
+  children: ComponentTreeNode[];
+}
+
+export interface WPShortcodeData {
+  shortcode: string;
+  attributes: Record<string, string>;
+}
+
+export interface POPIAConsentSummary {
+  consentGiven: boolean;
+  consentDate: string | null;
+  purpose: string;
+  dataCategories: string[];
+  retentionPeriod: string;
+  thirdPartySharing: boolean;
+}
+
+export function calculateAmortizationSchedule(input: CalculatorInput): AmortizationSchedule {
+  const { principalCents, rateBps, termMonths } = input;
+  const monthlyRate = rateBps / 10000 / 12;
+  let monthlyPaymentCents: number;
+  
+  if (monthlyRate === 0) {
+    monthlyPaymentCents = Math.round(principalCents / termMonths);
+  } else {
+    monthlyPaymentCents = Math.round(
+      (principalCents * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -termMonths))
+    );
+  }
+  
+  const rows: AmortizationRow[] = [];
+  let balanceCents = principalCents;
+  let totalPrincipalCents = 0;
+  let totalInterestCents = 0;
+  
+  for (let month = 1; month <= termMonths; month++) {
+    const interestCents = Math.round(balanceCents * monthlyRate);
+    const principalCents = monthlyPaymentCents - interestCents;
+    const closingBalanceCents = balanceCents - principalCents;
+    
+    rows.push({
+      month,
+      openingBalanceCents: balanceCents,
+      principalCents,
+      interestCents,
+      closingBalanceCents: Math.max(0, closingBalanceCents),
+      status: month === termMonths ? 'completed' : 'current',
+    });
+    
+    totalPrincipalCents += principalCents;
+    totalInterestCents += interestCents;
+    balanceCents = Math.max(0, closingBalanceCents);
+  }
+  
+  return {
+    rows,
+    totalPrincipalCents,
+    totalInterestCents,
+  };
+}
+
+export function calculateEffectiveApr(principalCents: number, rateBps: number, termMonths: number): number {
+  const payment = calculateLoanPayment({ principalCents, rateBps, termMonths });
+  const totalPaid = payment.totalCostCents;
+  const totalInterest = payment.totalInterestCents;
+  const years = termMonths / 12;
+  const aprBps = Math.round((totalInterest / principalCents) / years * 10000);
+  return aprBps;
+}
+
+export function calculateEskomSavings5Year(monthlyInstallmentCents: number): number {
+  const annualEscalation = 0.12;
+  let savingsCents = 0;
+  let monthlySolarCostCents = monthlyInstallmentCents;
+  
+  for (let year = 0; year < 5; year++) {
+    const annualSavings = monthlySolarCostCents * 12;
+    savingsCents += annualSavings;
+    monthlySolarCostCents = Math.round(monthlySolarCostCents * (1 + annualEscalation));
+  }
+  
+  return savingsCents;
+}
+
+export function validateSchema(schema: JsonSchema, data: unknown): SchemaValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  
+  if (typeof data !== 'object' || data === null) {
+    errors.push('Data must be an object');
+    return { valid: false, errors, warnings };
+  }
+  
+  const dataObj = data as Record<string, unknown>;
+  
+  for (const [key, prop] of Object.entries(schema.properties)) {
+    const value = dataObj[key];
+    
+    if (schema.required?.includes(key) && (value === undefined || value === null)) {
+      errors.push(`Required field '${key}' is missing`);
+      continue;
+    }
+    
+    if (value === undefined || value === null) continue;
+    
+    switch (prop.type) {
+      case 'string':
+        if (typeof value !== 'string') {
+          errors.push(`Field '${key}' must be a string`);
+        } else {
+          if (prop.minLength && value.length < prop.minLength) {
+            errors.push(`Field '${key}' must be at least ${prop.minLength} characters`);
+          }
+          if (prop.maxLength && value.length > prop.maxLength) {
+            errors.push(`Field '${key}' must be at most ${prop.maxLength} characters`);
+          }
+          if (prop.enum && !prop.enum.includes(value)) {
+            errors.push(`Field '${key}' must be one of: ${prop.enum.join(', ')}`);
+          }
+        }
+        break;
+      case 'number':
+        if (typeof value !== 'number') {
+          errors.push(`Field '${key}' must be a number`);
+        } else {
+          if (prop.minimum !== undefined && value < prop.minimum) {
+            errors.push(`Field '${key}' must be at least ${prop.minimum}`);
+          }
+          if (prop.maximum !== undefined && value > prop.maximum) {
+            errors.push(`Field '${key}' must be at most ${prop.maximum}`);
+          }
+        }
+        break;
+      case 'boolean':
+        if (typeof value !== 'boolean') {
+          errors.push(`Field '${key}' must be a boolean`);
+        }
+        break;
+      case 'array':
+        if (!Array.isArray(value)) {
+          errors.push(`Field '${key}' must be an array`);
+        } else if (prop.items) {
+          value.forEach((item, idx) => {
+            const result = validateSchema({ type: 'object', properties: { item: prop.items! }, required: [] }, { item });
+            result.errors.forEach(e => errors.push(`Field '${key}[${idx}]': ${e}`));
+          });
+        }
+        break;
+      case 'object':
+        if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+          errors.push(`Field '${key}' must be an object`);
+        } else if (prop.properties) {
+          const nestedResult = validateSchema({ type: 'object', properties: prop.properties, required: prop.required }, value);
+          nestedResult.errors.forEach(e => errors.push(`Field '${key}': ${e}`));
+          nestedResult.warnings.forEach(w => warnings.push(`Field '${key}': ${w}`));
+        }
+        break;
+    }
+  }
+  
+  return { valid: errors.length === 0, errors, warnings };
+}
+
+export function generateWPShortcode(presetId: PresetId, config: Record<string, unknown>): WPShortcodeData {
+  const attrs: Record<string, string> = { preset: presetId };
+  for (const [key, value] of Object.entries(config)) {
+    attrs[key] = String(value);
+  }
+  const attrString = Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ');
+  return {
+    shortcode: `[pc_genui ${attrString}]`,
+    attributes: attrs,
+  };
+}
+
+export const PRESETS: Record<PresetId, PresetConfig> = {
+  'sa-sme-solar-loan': {
+    id: 'sa-sme-solar-loan',
+    name: 'SA SME Solar Loan Calculator',
+    description: 'Solar financing for South African SMEs with Eskom savings projection',
+    calculatorInput: {
+      principalCents: 25000000,
+      rateBps: 1250,
+      termMonths: 60,
+    },
+    quoteRows: [
+      { item: 'Solar PV System (10kW)', qty: 1, unitPriceCents: 18000000, totalCents: 18000000 },
+      { item: 'Battery Storage (10kWh)', qty: 1, unitPriceCents: 6000000, totalCents: 6000000 },
+      { item: 'Installation & COC', qty: 1, unitPriceCents: 1000000, totalCents: 1000000 },
+    ],
+  },
+  'popia-compliance': {
+    id: 'popia-compliance',
+    name: 'POPIA Compliance Readiness',
+    description: 'Data protection assessment and compliance scoring for South African organisations',
+    calculatorInput: {
+      principalCents: 15000000,
+      rateBps: 1100,
+      termMonths: 36,
+    },
+    quoteRows: [
+      { item: 'POPIA Gap Analysis', qty: 1, unitPriceCents: 5000000, totalCents: 5000000 },
+      { item: 'DPO Appointment & Training', qty: 1, unitPriceCents: 3000000, totalCents: 3000000 },
+      { item: 'Policy Framework Development', qty: 1, unitPriceCents: 4000000, totalCents: 4000000 },
+      { item: 'Data Mapping Exercise', qty: 1, unitPriceCents: 3000000, totalCents: 3000000 },
+    ],
+  },
+  'afrihost-tiered-saas': {
+    id: 'afrihost-tiered-saas',
+    name: 'Afrihost Tiered SaaS Quote',
+    description: 'Tiered hosting and SaaS pricing for Afrihost partner programme',
+    calculatorInput: {
+      principalCents: 50000000,
+      rateBps: 1050,
+      termMonths: 24,
+    },
+    quoteRows: [
+      { item: 'Tier 1: Essential Hosting', qty: 12, unitPriceCents: 29900, totalCents: 358800 },
+      { item: 'Tier 2: Business Pro', qty: 6, unitPriceCents: 79900, totalCents: 479400 },
+      { item: 'Tier 3: Enterprise Cloud', qty: 3, unitPriceCents: 199900, totalCents: 599700 },
+      { item: 'Managed Backup Add-on', qty: 21, unitPriceCents: 15000, totalCents: 315000 },
+      { item: 'SSL Certificate Bundle', qty: 21, unitPriceCents: 8900, totalCents: 186900 },
+    ],
+  },
+};
+
+export const DEFAULT_PRESET: PresetId = 'sa-sme-solar-loan';
