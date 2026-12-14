@@ -41,6 +41,37 @@ import { InspectorPanel } from './components/InspectorPanel';
 import { A11yAuditDrawer } from './components/A11yAuditDrawer';
 import { ExportModal, SettingsModal, ShortcutsModal } from './components/StudioModals';
 
+function CalmModeButton() {
+  const [calm, setCalm] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('pycentric_calm_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calm ? 'true' : 'false';
+    try {
+      window.localStorage.setItem('pycentric_calm_mode', String(calm));
+    } catch {
+      // ignore storage errors
+    }
+  }, [calm]);
+
+  return (
+    <button
+      type="button"
+      className={`btn btn-secondary btn-sm ${calm ? 'active' : ''}`}
+      onClick={() => setCalm((prev) => !prev)}
+      aria-pressed={calm}
+      title="Calm Mode (reduce motion & saturate)"
+    >
+      {calm ? 'Calm: On' : 'Calm'}
+    </button>
+  );
+}
+
 const DEFAULT_SPEC: M3ESpec = {
   version: 1,
   tokens: {
@@ -365,6 +396,7 @@ export function App() {
         </div>
 
         <div className="topbar-right">
+          <CalmModeButton />
           <div className="segmented-control" role="group" aria-label="Theme mode">
             {(
               [
