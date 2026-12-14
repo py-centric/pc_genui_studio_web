@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "dev": "vite"
+    "dev": "vite",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
     "react": "^19.0.0",

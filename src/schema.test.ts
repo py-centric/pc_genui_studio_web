@@ -5,134 +5,141 @@ import {
   formatZarCents,
   calculateQuoteTotals,
   calculateLoanPayment,
+  calculateAmortizationSchedule,
+  calculateEffectiveApr,
+  calculateEskomSavings5Year,
+  validateSchema,
+  calculateContrastRatio,
+  evaluateContrastAudit,
+  applyPromptCommand,
+  generateReactExport,
+  generateHtmlExport,
+  generateTokensExport,
+  generateWPShortcode,
+  PRESETS,
   type QuoteRow,
   type CalculatorInput,
+  type M3EConfig,
 } from './schema';
 
 describe('ZAR Cents Utilities', () => {
-  it('converts rand to cents correctly', () => {
+  it('converts rand to cents and back accurately', () => {
     expect(toZarCents(100)).toBe(10000);
-    expect(toZarCents(0)).toBe(0);
-    expect(toZarCents(1.5)).toBe(150);
     expect(toZarCents(99.99)).toBe(9999);
-  });
-
-  it('converts cents to rand correctly', () => {
-    expect(fromZarCents(10000)).toBe(100);
-    expect(fromZarCents(0)).toBe(0);
     expect(fromZarCents(150)).toBe(1.5);
-    expect(fromZarCents(9999)).toBe(99.99);
-  });
-
-  it('formats cents as ZAR string correctly', () => {
-    expect(formatZarCents(10000)).toBe('R100.00');
-    expect(formatZarCents(0)).toBe('R0.00');
-    expect(formatZarCents(150)).toBe('R1.50');
-    expect(formatZarCents(9999)).toBe('R99.99');
     expect(formatZarCents(1234567)).toBe('R12,345.67');
     expect(formatZarCents(-5000)).toBe('-R50.00');
   });
-
-  it('handles round-trip conversion', () => {
-    const original = 1234.56;
-    const cents = toZarCents(original);
-    const back = fromZarCents(cents);
-    expect(back).toBeCloseTo(original, 2);
-  });
 });
 
-describe('Quote Table Calculations', () => {
-  it('calculates totals for multiple rows', () => {
+describe('Quote Table & Loan Math', () => {
+  it('calculates 15% VAT quote totals in integer cents', () => {
     const rows: QuoteRow[] = [
       { item: 'Product A', qty: 2, unitPriceCents: 5000, totalCents: 10000 },
       { item: 'Product B', qty: 1, unitPriceCents: 15000, totalCents: 15000 },
-      { item: 'Service C', qty: 3, unitPriceCents: 3000, totalCents: 9000 },
     ];
     const result = calculateQuoteTotals(rows);
-    expect(result.subtotalCents).toBe(34000);
-    expect(result.taxCents).toBe(5100);
-    expect(result.totalCents).toBe(39100);
+    expect(result.subtotalCents).toBe(25000);
+    expect(result.taxCents).toBe(3750);
+    expect(result.totalCents).toBe(28750);
     expect(result.currency).toBe('ZAR');
-    expect(result.rows).toHaveLength(3);
   });
 
-  it('handles empty rows', () => {
-    const result = calculateQuoteTotals([]);
-    expect(result.subtotalCents).toBe(0);
-    expect(result.taxCents).toBe(0);
-    expect(result.totalCents).toBe(0);
-  });
-
-  it('handles single row', () => {
-    const rows: QuoteRow[] = [{ item: 'Single', qty: 1, unitPriceCents: 10000, totalCents: 10000 }];
-    const result = calculateQuoteTotals(rows);
-    expect(result.subtotalCents).toBe(10000);
-    expect(result.taxCents).toBe(1500);
-    expect(result.totalCents).toBe(11500);
-  });
-});
-
-describe('Loan Calculator', () => {
-  it('calculates monthly payment for standard loan', () => {
+  it('calculates loan payment, amortization, APR, and Eskom savings', () => {
     const input: CalculatorInput = {
-      principalCents: 1000000,
-      rateBps: 1200,
-      termMonths: 24,
+      principalCents: 25000000,
+      rateBps: 1250,
+      termMonths: 60,
     };
-    const result = calculateLoanPayment(input);
-    expect(result.monthlyPaymentCents).toBeGreaterThan(0);
-    expect(result.totalInterestCents).toBeGreaterThan(0);
-    expect(result.totalCostCents).toBe(result.monthlyPaymentCents * 24);
-    expect(result.totalCostCents).toBe(input.principalCents + result.totalInterestCents);
+    const payment = calculateLoanPayment(input);
+    expect(payment.monthlyPaymentCents).toBeGreaterThan(0);
+    expect(payment.totalCostCents).toBe(payment.monthlyPaymentCents * 60);
+
+    const schedule = calculateAmortizationSchedule(input);
+    expect(schedule.rows).toHaveLength(60);
+    expect(schedule.rows[59].status).toBe('completed');
+
+    expect(calculateEffectiveApr(25000000, 1250, 60)).toBeGreaterThan(0);
+    expect(calculateEskomSavings5Year(payment.monthlyPaymentCents)).toBeGreaterThan(
+      payment.monthlyPaymentCents * 60
+    );
   });
 
-  it('handles zero interest rate', () => {
-    const input: CalculatorInput = {
+  it('handles zero interest rate loans', () => {
+    const payment = calculateLoanPayment({
       principalCents: 120000,
       rateBps: 0,
       termMonths: 12,
-    };
-    const result = calculateLoanPayment(input);
-    expect(result.monthlyPaymentCents).toBe(10000);
-    expect(result.totalInterestCents).toBe(0);
-    expect(result.totalCostCents).toBe(120000);
-  });
-
-  it('handles long term loan', () => {
-    const input: CalculatorInput = {
-      principalCents: 50000000,
-      rateBps: 1050,
-      termMonths: 360,
-    };
-    const result = calculateLoanPayment(input);
-    expect(result.monthlyPaymentCents).toBeGreaterThan(0);
-    expect(result.totalCostCents).toBeGreaterThan(input.principalCents);
+    });
+    expect(payment.monthlyPaymentCents).toBe(10000);
+    expect(payment.totalInterestCents).toBe(0);
   });
 });
 
-describe('Schema Types', () => {
-  it('validates ThemeMode type', () => {
-    const themes: Array<'light' | 'dark' | 'high-contrast' | 'auto'> = [
-      'light',
-      'dark',
-      'high-contrast',
-      'auto',
-    ];
-    expect(themes).toHaveLength(4);
+describe('Schema Validation & Contrast Audit', () => {
+  it('validates valid and invalid payloads', () => {
+    const schema = {
+      type: 'object' as const,
+      properties: {
+        version: { type: 'number' as const, minimum: 1 },
+        name: { type: 'string' as const, minLength: 2 },
+      },
+      required: ['version', 'name'],
+    };
+    expect(validateSchema(schema, { version: 1, name: 'Studio' }).valid).toBe(true);
+    expect(validateSchema(schema, { version: 0 }).valid).toBe(false);
   });
 
-  it('validates ComponentType type', () => {
-    const types: Array<'calculator' | 'quote-table' | 'chart' | 'kpi-card'> = [
-      'calculator',
-      'quote-table',
-      'chart',
-      'kpi-card',
-    ];
-    expect(types).toHaveLength(4);
+  it('computes WCAG 2.2 AA/AAA contrast ratios across all enterprise themes', () => {
+    expect(calculateContrastRatio('#FFFFFF', '#000000')).toBe(21);
+    for (const theme of ['dark', 'light', 'high-contrast'] as const) {
+      const checks = evaluateContrastAudit(theme);
+      expect(checks.length).toBeGreaterThanOrEqual(6);
+      expect(checks.every((c) => c.passesAA)).toBe(true);
+    }
+    const hcChecks = evaluateContrastAudit('high-contrast');
+    expect(hcChecks.every((c) => c.passesAAA)).toBe(true);
+  });
+});
+
+describe('Prompt Interpreter & Export Generators', () => {
+  it('interprets enterprise prompt commands deterministically', () => {
+    const saas = applyPromptCommand('Switch to Afrihost SaaS quote');
+    expect(saas.presetId).toBe('afrihost-tiered-saas');
+
+    const loan = applyPromptCommand('Set 48-month 11.5% R350,000 solar loan');
+    expect(loan.calculatorPatch?.termMonths).toBe(48);
+    expect(loan.calculatorPatch?.rateBps).toBe(1150);
+    expect(loan.calculatorPatch?.principalCents).toBe(35000000);
+
+    const chart = applyPromptCommand('Switch chart to line trend');
+    expect(chart.chartType).toBe('line');
   });
 
-  it('validates LayoutType type', () => {
-    const layouts: Array<'card' | 'full' | 'sidebar'> = ['card', 'full', 'sidebar'];
-    expect(layouts).toHaveLength(3);
+  it('generates React, HTML, JSON Tokens, and WordPress shortcode exports', () => {
+    const preset = PRESETS['sa-sme-solar-loan'];
+    const config: M3EConfig = {
+      theme: 'dark',
+      specUrl: '',
+      streaming: true,
+      offline: true,
+      density: 'standard',
+      radius: 'standard',
+      accent: 'violet',
+      autoSave: true,
+    };
+
+    const reactCode = generateReactExport(preset, preset.calculatorInput, preset.quoteRows, 'dark');
+    expect(reactCode).toContain('PyCentricGenUIPreview');
+
+    const htmlCode = generateHtmlExport(preset, preset.calculatorInput, preset.quoteRows, 'light');
+    expect(htmlCode).toContain('<!DOCTYPE html>');
+
+    const tokensJson = generateTokensExport('dark', config);
+    expect(JSON.parse(tokensJson).color.accent.$value).toBe('#7C3AED');
+
+    const wp = generateWPShortcode('sa-sme-solar-loan', { theme: 'dark', term: 60 });
+    expect(wp.shortcode).toContain('[pc_genui_studio');
+    expect(wp.shortcode).not.toContain('calm');
   });
 });

@@ -27,11 +27,10 @@ define('PC_GENUI_STUDIO_ASSETS_URL', PC_GENUI_STUDIO_PLUGIN_URL . 'assets/');
 final class PC_GenUI_Studio {
     private static ?self $instance = null;
     private array $default_config = [
-        'theme' => 'auto',
+        'theme' => 'dark',
         'spec_url' => '',
         'streaming' => false,
         'offline' => true,
-        'calm_mode' => false,
     ];
 
     private function __construct() {
@@ -59,7 +58,6 @@ final class PC_GenUI_Studio {
             'spec_url' => '',
             'streaming' => '',
             'offline' => '',
-            'calm_mode' => '',
             'spec' => '',
         ], $atts, 'pc_genui_studio');
 
@@ -113,7 +111,6 @@ final class PC_GenUI_Studio {
                 return esc_url_raw($value);
             case 'streaming':
             case 'offline':
-            case 'calm_mode':
                 return (bool) $value;
             default:
                 return $value;
@@ -178,12 +175,12 @@ final class PC_GenUI_Studio {
             'version' => 1,
             'tokens' => [
                 'colors' => [
-                    '--color-primary' => '#1e3a5f',
-                    '--color-secondary' => '#006d77',
-                    '--color-accent' => '#e8a838',
-                    '--color-success' => '#2d8a3e',
-                    '--color-warning' => '#c47600',
-                    '--color-error' => '#c0392b',
+                    '--color-primary' => '#7C3AED',
+                    '--color-secondary' => '#5B21B6',
+                    '--color-accent' => '#7C3AED',
+                    '--color-success' => '#047857',
+                    '--color-warning' => '#B45309',
+                    '--color-error' => '#B91C1C',
                 ],
                 'spacing' => [
                     '--spacing-xs' => '4px',
@@ -417,24 +414,15 @@ final class PC_GenUI_Studio {
             'pc-genui-studio',
             'pc_genui_studio_general'
         );
-
-        add_settings_field(
-            'calm_mode',
-            esc_html__('Enable Calm Mode', 'pc-genui-studio'),
-            [$this, 'render_calm_mode_field'],
-            'pc-genui-studio',
-            'pc_genui_studio_general'
-        );
     }
 
     public function sanitize_settings(array $input): array {
         $sanitized = [];
         $sanitized['theme'] = isset($input['theme']) && in_array($input['theme'], ['light', 'dark', 'high-contrast', 'auto'], true)
-            ? $input['theme'] : 'auto';
+            ? $input['theme'] : 'dark';
         $sanitized['spec_url'] = isset($input['spec_url']) ? esc_url_raw($input['spec_url']) : '';
         $sanitized['streaming'] = !empty($input['streaming']);
         $sanitized['offline'] = !empty($input['offline']);
-        $sanitized['calm_mode'] = !empty($input['calm_mode']);
         return $sanitized;
     }
 
@@ -488,17 +476,6 @@ final class PC_GenUI_Studio {
         <?php
     }
 
-    public function render_calm_mode_field(): void {
-        $options = get_option('pc_genui_studio_settings', $this->default_config);
-        ?>
-        <label>
-            <input type="checkbox" name="pc_genui_studio_settings[calm_mode]" value="1" <?php checked($options['calm_mode']); ?> />
-            <?php esc_html_e('Enable Calm Mode (reduced motion, softer colors)', 'pc-genui-studio'); ?>
-        </label>
-        <p class="description"><?php esc_html_e('Reduces animations and uses a calmer color palette for accessibility.', 'pc-genui-studio'); ?></p>
-        <?php
-    }
-
     public function render_settings_page(): void {
         ?>
         <div class="wrap pc-genui-studio-admin">
@@ -516,7 +493,7 @@ final class PC_GenUI_Studio {
             <h2><?php esc_html_e('Usage', 'pc-genui-studio'); ?></h2>
             <div class="pc-genui-docs">
                 <h3><?php esc_html_e('Shortcode', 'pc-genui-studio'); ?></h3>
-                <pre><code>[pc_genui_studio theme="auto" spec_url="" streaming="false" offline="true" calm_mode="false"]</code></pre>
+                <pre><code>[pc_genui_studio theme="dark" spec_url="" streaming="false" offline="true"]</code></pre>
 
                 <h3><?php esc_html_e('Attributes', 'pc-genui-studio'); ?></h3>
                 <table class="widefat fixed striped">
@@ -547,11 +524,6 @@ final class PC_GenUI_Studio {
                             <td><code>offline</code></td>
                             <td><code>true</code>, <code>false</code></td>
                             <td><?php esc_html_e('Enable Service Worker offline caching. Default: true.', 'pc-genui-studio'); ?></td>
-                        </tr>
-                        <tr>
-                            <td><code>calm_mode</code></td>
-                            <td><code>true</code>, <code>false</code></td>
-                            <td><?php esc_html_e('Reduce motion and use calmer palette. Default: false.', 'pc-genui-studio'); ?></td>
                         </tr>
                         <tr>
                             <td><code>spec</code></td>

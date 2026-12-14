@@ -1,0 +1,46 @@
+1
+00:00:00,000 --> 00:00:03,275
+Welcome to PyCentric GenUI Studio GA
+1.0, our enterprise generative UI
+
+2
+00:00:03,275 --> 00:00:06,550
+workbench.
+
+3
+00:00:06,970 --> 00:00:11,118
+We start in Obsidian Dark mode,
+synthesizing a 48-month solar
+
+4
+00:00:11,118 --> 00:00:15,266
+financing schedule with integer ZAR
+cents and live amortization.
+
+5
+00:00:15,686 --> 00:00:19,708
+Next, we switch to Daylight Ivory and
+inspect the validated JSON schema,
+
+6
+00:00:19,708 --> 00:00:23,730
+then open the Accessibility Audit
+drawer to verify 100 percent WCAG 2.2
+
+7
+00:00:23,730 --> 00:00:27,752
+AAA contrast.
+
+8
+00:00:28,172 --> 00:00:31,985
+Finally, we preview responsive tablet
+and mobile viewports, export React
+
+9
+00:00:31,985 --> 00:00:35,798
+and W3C JSON tokens, review keyboard
+shortcuts, and validate loading,
+
+10
+00:00:35,798 --> 00:00:39,612
+error, and empty workspace states.

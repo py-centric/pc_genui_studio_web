@@ -1,0 +1,18 @@
+# Test: pc_genui_studio_web GA End-to-End Verification Suite
+# Verifies production SPA document serving, enterprise metadata, Obsidian dark theme default,
+# root mount element, and clean static asset links.
+
+## Step 1: Root SPA Entrypoint
+GET http://${GENUI_HOST:127.0.0.1}:${GENUI_PORT:4173}/
+---
+Assert status is 200
+Assert response contains "PyCentric GenUI Studio"
+Assert response contains "genui-root"
+Assert response contains "data-theme"
+
+## Step 2: Explicit Index Document & Enterprise Metadata
+GET http://${GENUI_HOST:127.0.0.1}:${GENUI_PORT:4173}/index.html
+---
+Assert status is 200
+Assert response contains "Enterprise Generative UI Workbench"
+Assert response contains "/assets/index-"

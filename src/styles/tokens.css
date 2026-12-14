@@ -1,0 +1,180 @@
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0B0F19;
+  --bg-surface: #111827;
+  --bg-recessed: #0E1422;
+  --bg-elevated: #161F32;
+  --bg-hover: #1E293B;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #F9FAFB;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-primary: #7C3AED;
+  --accent-hover: #8B5CF6;
+  --accent-tint: rgba(124, 58, 237, 0.16);
+  --accent-on: #FFFFFF;
+  --status-success: #34D399;
+  --status-success-bg: rgba(52, 211, 153, 0.14);
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(251, 191, 36, 0.14);
+  --status-error: #F87171;
+  --status-error-bg: rgba(248, 113, 113, 0.14);
+  --focus-ring: #A78BFA;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --pad-card: 16px;
+  --gap-stack: 16px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F8F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-recessed: #F1EFF8;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #ECE8F6;
+  --border-subtle: #E4E0F0;
+  --border-strong: #C9C2DF;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --accent-primary: #5B21B6;
+  --accent-hover: #4C1D95;
+  --accent-tint: rgba(91, 33, 182, 0.1);
+  --accent-on: #FFFFFF;
+  --status-success: #047857;
+  --status-success-bg: rgba(4, 120, 87, 0.1);
+  --status-warning: #B45309;
+  --status-warning-bg: rgba(180, 83, 9, 0.1);
+  --status-error: #B91C1C;
+  --status-error-bg: rgba(185, 28, 28, 0.1);
+  --focus-ring: #5B21B6;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="high-contrast"] {
+  --bg-canvas: #000000;
+  --bg-surface: #0A0A0A;
+  --bg-recessed: #000000;
+  --bg-elevated: #111111;
+  --bg-hover: #1F1F1F;
+  --border-subtle: #FFFFFF;
+  --border-strong: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #F3F4F6;
+  --text-muted: #E5E7EB;
+  --accent-primary: #C4B5FD;
+  --accent-hover: #DDD6FE;
+  --accent-tint: rgba(196, 181, 253, 0.22);
+  --accent-on: #000000;
+  --status-success: #4ADE80;
+  --status-success-bg: #052E16;
+  --status-warning: #FACC15;
+  --status-warning-bg: #422006;
+  --status-error: #FCA5A5;
+  --status-error-bg: #450A0A;
+  --focus-ring: #FACC15;
+  --shadow-sm: none;
+  --shadow-lg: 0 0 0 2px #FFFFFF;
+}
+
+[data-accent="cobalt"] {
+  --accent-primary: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-tint: rgba(37, 99, 235, 0.15);
+}
+
+[data-accent="emerald"] {
+  --accent-primary: #059669;
+  --accent-hover: #047857;
+  --accent-tint: rgba(5, 150, 105, 0.15);
+}
+
+[data-accent="slate"] {
+  --accent-primary: #475569;
+  --accent-hover: #334155;
+  --accent-tint: rgba(71, 85, 105, 0.18);
+}
+
+[data-theme="high-contrast"][data-accent] {
+  --accent-primary: #C4B5FD;
+  --accent-hover: #DDD6FE;
+  --accent-on: #000000;
+}
+
+[data-radius="sharp"] {
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+}
+
+[data-radius="soft"] {
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+}
+
+[data-density="compact"] {
+  --pad-card: 12px;
+  --gap-stack: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#genui-root {
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 999;
+  padding: 8px 12px;
+  background: var(--accent-primary);
+  color: var(--accent-on);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,2884 @@
+{
+  "status": "NEEDS_USER_DECISION",
+  "passed_all_gates": false,
+  "scaffold": null,
+  "lint": {
+    "valid": false,
+    "issues": [
+      "Missing mandatory statutory keyword(s) in spoken dialogue: ['popia', 'recorded', 'quality', 'compliance']"
+    ],
+    "em_dash_violation_lines": [],
+    "total_turns": 4,
+    "speakers": [
+      "SPEAKER"
+    ],
+    "total_spoken_words": 82,
+    "clean_verbatim_reference": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench. We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization. Next, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast. Finally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states.",
+    "statutory_keywords_check": {
+      "popia": false,
+      "recorded": false,
+      "quality": false,
+      "compliance": false
+    },
+    "missing_statutory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "wrylies_count": 0,
+    "wrylies_detected": [],
+    "unmapped_wrylies": [],
+    "south_african_lexicon_hits": [
+      "pycentric",
+      "zar"
+    ],
+    "oov_words_using_g2p_scanner": {
+      "aaa": "ˌeɪˌeɪˈeɪ",
+      "accessibility": "æksˌɛsəbˈɪlᵻɾi",
+      "amortization": "ɐmˌɔːɹɾᵻzˈeɪʃən",
+      "cents": "sˈɛnts",
+      "contrast": "kˈɑːntɹæst",
+      "dark": "dˈɑːɹk",
+      "daylight": "dˈeɪlaɪt",
+      "drawer": "dɹˈɔːɹ",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "error": "ˈɛɹɚ",
+      "export": "ˈɛkspɔːɹt",
+      "finally": "fˈaɪnəli",
+      "ga": "ɡˈɑː",
+      "generative": "ʤˈɛnɚɹətˌɪv",
+      "genui": "ʤˈɛnuːi",
+      "inspect": "ɪnspˈɛkt",
+      "integer": "ˈɪntɪʤɚ",
+      "ivory": "ˈaɪvɚɹi",
+      "json": "ʤˈeɪsˈɑːn",
+      "keyboard": "kˈiːbɔːɹd",
+      "live": "lˈaɪv",
+      "loading": "lˈoʊdɪŋ",
+      "mobile": "mˈoʊbəl",
+      "mode": "mˈoʊd",
+      "obsidian": "əbsˈɪdiən",
+      "percent": "pɚsˈɛnt",
+      "preview": "pɹˈiːvjuː",
+      "react": "ɹɪˈækt",
+      "responsive": "ɹᵻspˈɑːnsɪv",
+      "review": "ɹᵻvjˈuː",
+      "schema": "skˈiːmə",
+      "shortcuts": "ʃˈɔːɹtkʌts",
+      "solar": "sˈoʊlɚ",
+      "states": "stˈeɪts",
+      "studio": "stˈuːdɪˌoʊ",
+      "switch": "swˈɪʧ",
+      "tablet": "tˈæblət",
+      "tokens": "tˈoʊkənz",
+      "ui": "jˌuːˈaɪ",
+      "validate": "vˈælᵻdˌeɪt",
+      "validated": "vˈælᵻdˌeɪɾᵻd",
+      "viewports": "vjˈuːpɔːɹts",
+      "w3c": "dˈʌbəljˌuː θɹˈiː sˈiː",
+      "wcag": "dˈʌbəljˌuːkˈæɡ",
+      "workbench": "wˈɜːkbɛnʧ"
+    },
+    "suggested_custom_dictionary_stubs": {
+      "aaa": "ˌeɪˌeɪˈeɪ",
+      "accessibility": "æksˌɛsəbˈɪlᵻɾi",
+      "amortization": "ɐmˌɔːɹɾᵻzˈeɪʃən",
+      "cents": "sˈɛnts",
+      "contrast": "kˈɑːntɹæst",
+      "dark": "dˈɑːɹk",
+      "daylight": "dˈeɪlaɪt",
+      "drawer": "dɹˈɔːɹ",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "error": "ˈɛɹɚ",
+      "export": "ˈɛkspɔːɹt",
+      "finally": "fˈaɪnəli",
+      "ga": "ɡˈɑː",
+      "generative": "ʤˈɛnɚɹətˌɪv",
+      "genui": "ʤˈɛnuːi",
+      "inspect": "ɪnspˈɛkt",
+      "integer": "ˈɪntɪʤɚ",
+      "ivory": "ˈaɪvɚɹi",
+      "json": "ʤˈeɪsˈɑːn",
+      "keyboard": "kˈiːbɔːɹd",
+      "live": "lˈaɪv",
+      "loading": "lˈoʊdɪŋ",
+      "mobile": "mˈoʊbəl",
+      "mode": "mˈoʊd",
+      "obsidian": "əbsˈɪdiən",
+      "percent": "pɚsˈɛnt",
+      "preview": "pɹˈiːvjuː",
+      "react": "ɹɪˈækt",
+      "responsive": "ɹᵻspˈɑːnsɪv",
+      "review": "ɹᵻvjˈuː",
+      "schema": "skˈiːmə",
+      "shortcuts": "ʃˈɔːɹtkʌts",
+      "solar": "sˈoʊlɚ",
+      "states": "stˈeɪts",
+      "studio": "stˈuːdɪˌoʊ",
+      "switch": "swˈɪʧ",
+      "tablet": "tˈæblət",
+      "tokens": "tˈoʊkənz",
+      "ui": "jˌuːˈaɪ",
+      "validate": "vˈælᵻdˌeɪt",
+      "validated": "vˈælᵻdˌeɪɾᵻd",
+      "viewports": "vjˈuːpɔːɹts",
+      "w3c": "dˈʌbəljˌuː θɹˈiː sˈiː",
+      "wcag": "dˈʌbəljˌuːkˈæɡ",
+      "workbench": "wˈɜːkbɛnʧ"
+    },
+    "turns_breakdown": [
+      {
+        "turn_index": 0,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench."
+      },
+      {
+        "turn_index": 1,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization."
+      },
+      {
+        "turn_index": 2,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [
+          "auto:inhale"
+        ],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Next, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast."
+      },
+      {
+        "turn_index": 3,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Finally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states."
+      }
+    ]
+  },
+  "lexicon": {
+    "input_text": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench. We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization. Next, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast. Finally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states.",
+    "custom_dictionary_entries_applied": {},
+    "saved_dictionary_path": null,
+    "full_phonemized_ipa": "wˈɛlkʌm tuː paɪˈsɛntɹɪk ʤˈɛn jˌuːˈaɪ stˈuːdɪˌoʊ ʤˌiːˈeɪ wˈʌn pɔɪnt zˈiəɹoʊ, ˌaʊɚɹ ˈɛntɚpɹˌaɪz ʤˈɛnɚɹətˌɪv jˌuːˈaɪ wˈɜːkbɛnʧ. wiː stˈɑːɹt ɪn əbsˈɪdiən dˈɑːɹk mˈoʊd, sˈɪnθəsˌaɪzɪŋ ɐ fˈɔːɹɾi ˈeɪtmˈʌnθ sˈoʊlɚ faɪnˈænsɪŋ skˈɛʤuːl wɪð ˈɪntɪʤɚ ˈzɑːɹ sˈɛnts ænd lˈaɪv ɐmˌɔːɹɾᵻzˈeɪʃən. nˈɛkst, wiː swˈɪʧ tə dˈeɪlaɪt ˈaɪvɚɹi ænd ɪnspˈɛkt ðə vˈælᵻdˌeɪɾᵻd ʤˈeɪsˈɑːn skˈiːmə, ðˈɛn ˈoʊpən ðɪ æksˌɛsəbˈɪlᵻɾi ˈɔːdɪt dɹˈɔːɹ tə vˈɛɹᵻfˌaɪ wˈʌnhˈʌndɹɪd pɚsˈɛnt dˈʌbəljˌuːkˈæɡ tˈuː pɔɪnt tˈuː ˌeɪˌeɪˈeɪ kˈɑːntɹæst. fˈaɪnəli, wiː pɹˈiːvjuː ɹᵻspˈɑːnsɪv tˈæblət ænd mˈoʊbəl vjˈuːpɔːɹts, ˈɛkspɔːɹt ɹɪˈækt ænd dˈʌbəljˌuː θɹˈiː sˈiː ʤˈeɪsˈɑːn tˈoʊkənz, ɹᵻvjˈuː kˈiːbɔːɹd ʃˈɔːɹtkʌts, ænd vˈælᵻdˌeɪt lˈoʊdɪŋ, ˈɛɹɚ, ænd ˈɛmpti wˈɜːkspeɪs stˈeɪts.",
+    "kokoro_token_ids": [
+      0,
+      65,
+      156,
+      86,
+      54,
+      53,
+      138,
+      55,
+      16,
+      62,
+      63,
+      158,
+      16,
+      58,
+      43,
+      102,
+      61,
+      156,
+      86,
+      56,
+      62,
+      123,
+      102,
+      53,
+      16,
+      82,
+      156,
+      86,
+      56,
+      16,
+      52,
+      157,
+      63,
+      158,
+      156,
+      43,
+      102,
+      16,
+      61,
+      62,
+      156,
+      63,
+      158,
+      46,
+      102,
+      157,
+      57,
+      135,
+      16,
+      82,
+      157,
+      51,
+      158,
+      156,
+      47,
+      102,
+      16,
+      65,
+      156,
+      138,
+      56,
+      16,
+      58,
+      76,
+      102,
+      56,
+      62,
+      16,
+      68,
+      156,
+      51,
+      83,
+      123,
+      57,
+      135,
+      3,
+      16,
+      157,
+      43,
+      135,
+      85,
+      123,
+      16,
+      156,
+      86,
+      56,
+      62,
+      85,
+      58,
+      123,
+      157,
+      43,
+      102,
+      68,
+      16,
+      82,
+      156,
+      86,
+      56,
+      85,
+      123,
+      83,
+      62,
+      157,
+      102,
+      64,
+      16,
+      52,
+      157,
+      63,
+      158,
+      156,
+      43,
+      102,
+      16,
+      65,
+      156,
+      87,
+      158,
+      53,
+      44,
+      86,
+      56,
+      133,
+      4,
+      16,
+      65,
+      51,
+      158,
+      16,
+      61,
+      62,
+      156,
+      69,
+      158,
+      123,
+      62,
+      16,
+      102,
+      56,
+      16,
+      83,
+      44,
+      61,
+      156,
+      102,
+      46,
+      51,
+      83,
+      56,
+      16,
+      46,
+      156,
+      69,
+      158,
+      123,
+      53,
+      16,
+      55,
+      156,
+      57,
+      135,
+      46,
+      3,
+      16,
+      61,
+      156,
+      102,
+      56,
+      119,
+      83,
+      61,
+      157,
+      43,
+      102,
+      68,
+      102,
+      112,
+      16,
+      70,
+      16,
+      48,
+      156,
+      76,
+      158,
+      123,
+      125,
+      51,
+      16,
+      156,
+      47,
+      102,
+      62,
+      55,
+      156,
+      138,
+      56,
+      119,
+      16,
+      61,
+      156,
+      57,
+      135,
+      54,
+      85,
+      16,
+      48,
+      43,
+      102,
+      56,
+      156,
+      72,
+      56,
+      61,
+      102,
+      112,
+      16,
+      61,
+      53,
+      156,
+      86,
+      82,
+      63,
+      158,
+      54,
+      16,
+      65,
+      102,
+      81,
+      16,
+      156,
+      102,
+      56,
+      62,
+      102,
+      82,
+      85,
+      16,
+      68,
+      156,
+      69,
+      158,
+      123,
+      16,
+      61,
+      156,
+      86,
+      56,
+      62,
+      61,
+      16,
+      72,
+      56,
+      46,
+      16,
+      54,
+      156,
+      43,
+      102,
+      64,
+      16,
+      70,
+      55,
+      157,
+      76,
+      158,
+      123,
+      125,
+      177,
+      68,
+      156,
+      47,
+      102,
+      131,
+      83,
+      56,
+      4,
+      16,
+      56,
+      156,
+      86,
+      53,
+      61,
+      62,
+      3,
+      16,
+      65,
+      51,
+      158,
+      16,
+      61,
+      65,
+      156,
+      102,
+      133,
+      16,
+      62,
+      83,
+      16,
+      46,
+      156,
+      47,
+      102,
+      54,
+      43,
+      102,
+      62,
+      16,
+      156,
+      43,
+      102,
+      64,
+      85,
+      123,
+      51,
+      16,
+      72,
+      56,
+      46,
+      16,
+      102,
+      56,
+      61,
+      58,
+      156,
+      86,
+      53,
+      62,
+      16,
+      81,
+      83,
+      16,
+      64,
+      156,
+      72,
+      54,
+      177,
+      46,
+      157,
+      47,
+      102,
+      125,
+      177,
+      46,
+      16,
+      82,
+      156,
+      47,
+      102,
+      61,
+      156,
+      69,
+      158,
+      56,
+      16,
+      61,
+      53,
+      156,
+      51,
+      158,
+      55,
+      83,
+      3,
+      16,
+      81,
+      156,
+      86,
+      56,
+      16,
+      156,
+      57,
+      135,
+      58,
+      83,
+      56,
+      16,
+      81,
+      102,
+      16,
+      72,
+      53,
+      61,
+      157,
+      86,
+      61,
+      83,
+      44,
+      156,
+      102,
+      54,
+      177,
+      125,
+      51,
+      16,
+      156,
+      76,
+      158,
+      46,
+      102,
+      62,
+      16,
+      46,
+      123,
+      156,
+      76,
+      158,
+      123,
+      16,
+      62,
+      83,
+      16,
+      64,
+      156,
+      86,
+      123,
+      177,
+      48,
+      157,
+      43,
+      102,
+      16,
+      65,
+      156,
+      138,
+      56,
+      50,
+      156,
+      138,
+      56,
+      46,
+      123,
+      102,
+      46,
+      16,
+      58,
+      85,
+      61,
+      156,
+      86,
+      56,
+      62,
+      16,
+      46,
+      156,
+      138,
+      44,
+      83,
+      54,
+      52,
+      157,
+      63,
+      158,
+      53,
+      156,
+      72,
+      92,
+      16,
+      62,
+      156,
+      63,
+      158,
+      16,
+      58,
+      76,
+      102,
+      56,
+      62,
+      16,
+      62,
+      156,
+      63,
+      158,
+      16,
+      157,
+      47,
+      102,
+      157,
+      47,
+      102,
+      156,
+      47,
+      102,
+      16,
+      53,
+      156,
+      69,
+      158,
+      56,
+      62,
+      123,
+      72,
+      61,
+      62,
+      4,
+      16,
+      48,
+      156,
+      43,
+      102,
+      56,
+      83,
+      54,
+      51,
+      3,
+      16,
+      65,
+      51,
+      158,
+      16,
+      58,
+      123,
+      156,
+      51,
+      158,
+      64,
+      52,
+      63,
+      158,
+      16,
+      123,
+      177,
+      61,
+      58,
+      156,
+      69,
+      158,
+      56,
+      61,
+      102,
+      64,
+      16,
+      62,
+      156,
+      72,
+      44,
+      54,
+      83,
+      62,
+      16,
+      72,
+      56,
+      46,
+      16,
+      55,
+      156,
+      57,
+      135,
+      44,
+      83,
+      54,
+      16,
+      64,
+      52,
+      156,
+      63,
+      158,
+      58,
+      76,
+      158,
+      123,
+      62,
+      61,
+      3,
+      16,
+      156,
+      86,
+      53,
+      61,
+      58,
+      76,
+      158,
+      123,
+      62,
+      16,
+      123,
+      102,
+      156,
+      72,
+      53,
+      62,
+      16,
+      72,
+      56,
+      46,
+      16,
+      46,
+      156,
+      138,
+      44,
+      83,
+      54,
+      52,
+      157,
+      63,
+      158,
+      16,
+      119,
+      123,
+      156,
+      51,
+      158,
+      16,
+      61,
+      156,
+      51,
+      158,
+      16,
+      82,
+      156,
+      47,
+      102,
+      61,
+      156,
+      69,
+      158,
+      56,
+      16,
+      62,
+      156,
+      57,
+      135,
+      53,
+      83,
+      56,
+      68,
+      3,
+      16,
+      123,
+      177,
+      64,
+      52,
+      156,
+      63,
+      158,
+      16,
+      53,
+      156,
+      51,
+      158,
+      44,
+      76,
+      158,
+      123,
+      46,
+      16,
+      131,
+      156,
+      76,
+      158,
+      123,
+      62,
+      53,
+      138,
+      62,
+      61,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      64,
+      156,
+      72,
+      54,
+      177,
+      46,
+      157,
+      47,
+      102,
+      62,
+      16,
+      54,
+      156,
+      57,
+      135,
+      46,
+      102,
+      112,
+      3,
+      16,
+      156,
+      86,
+      123,
+      85,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      156,
+      86,
+      55,
+      58,
+      62,
+      51,
+      16,
+      65,
+      156,
+      87,
+      158,
+      53,
+      61,
+      58,
+      47,
+      102,
+      61,
+      16,
+      61,
+      62,
+      156,
+      47,
+      102,
+      62,
+      61,
+      4,
+      0
+    ],
+    "token_count": 718,
+    "word_lookup_trace": [
+      {
+        "word": "welcome",
+        "source": "common_english_ipa",
+        "ipa": "wˈɛlkʌm",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          86,
+          54,
+          53,
+          138,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "pycentric",
+        "source": "south_african_lexicon",
+        "ipa": "paɪˈsɛntɹɪk",
+        "kokoro_token_ids": [
+          0,
+          58,
+          43,
+          102,
+          61,
+          156,
+          86,
+          56,
+          62,
+          123,
+          102,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "genui",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʤˈɛnuːi",
+        "kokoro_token_ids": [
+          0,
+          82,
+          156,
+          86,
+          56,
+          63,
+          158,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "studio",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "stˈuːdɪˌoʊ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          62,
+          156,
+          63,
+          158,
+          46,
+          102,
+          157,
+          57,
+          135,
+          0
+        ]
+      },
+      {
+        "word": "ga",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡˈɑː",
+        "kokoro_token_ids": [
+          0,
+          92,
+          156,
+          69,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "1",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "wˈʌn",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          138,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "0",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "zˈiəɹoʊ",
+        "kokoro_token_ids": [
+          0,
+          68,
+          156,
+          51,
+          83,
+          123,
+          57,
+          135,
+          0
+        ]
+      },
+      {
+        "word": "our",
+        "source": "common_english_ipa",
+        "ipa": "ˌaʊɚ",
+        "kokoro_token_ids": [
+          0,
+          157,
+          43,
+          135,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "enterprise",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛntɚpɹˌaɪz",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          56,
+          62,
+          85,
+          58,
+          123,
+          157,
+          43,
+          102,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "generative",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʤˈɛnɚɹətˌɪv",
+        "kokoro_token_ids": [
+          0,
+          82,
+          156,
+          86,
+          56,
+          85,
+          123,
+          83,
+          62,
+          157,
+          102,
+          64,
+          0
+        ]
+      },
+      {
+        "word": "ui",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "jˌuːˈaɪ",
+        "kokoro_token_ids": [
+          0,
+          52,
+          157,
+          63,
+          158,
+          156,
+          43,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "workbench",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "wˈɜːkbɛnʧ",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          87,
+          158,
+          53,
+          44,
+          86,
+          56,
+          133,
+          0
+        ]
+      },
+      {
+        "word": "we",
+        "source": "common_english_ipa",
+        "ipa": "wiː",
+        "kokoro_token_ids": [
+          0,
+          65,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "start",
+        "source": "common_english_ipa",
+        "ipa": "stˈɑːɹt",
+        "kokoro_token_ids": [
+          0,
+          61,
+          62,
+          156,
+          69,
+          158,
+          123,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "in",
+        "source": "common_english_ipa",
+        "ipa": "ˈɪn",
+        "kokoro_token_ids": [
+          0,
+          156,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "obsidian",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "əbsˈɪdiən",
+        "kokoro_token_ids": [
+          0,
+          83,
+          44,
+          61,
+          156,
+          102,
+          46,
+          51,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "dark",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈɑːɹk",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          69,
+          158,
+          123,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "mode",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "mˈoʊd",
+        "kokoro_token_ids": [
+          0,
+          55,
+          156,
+          57,
+          135,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "synthesizing",
+        "source": "common_english_ipa",
+        "ipa": "sˈɪnθəsˌaɪzɪŋ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          102,
+          56,
+          119,
+          83,
+          61,
+          157,
+          43,
+          102,
+          68,
+          102,
+          112,
+          0
+        ]
+      },
+      {
+        "word": "a",
+        "source": "common_english_ipa",
+        "ipa": "ˈeɪ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          47,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "48-month",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "fˈɔːɹɾi ˈeɪtmˈʌnθ",
+        "kokoro_token_ids": [
+          0,
+          48,
+          156,
+          76,
+          158,
+          123,
+          125,
+          51,
+          16,
+          156,
+          47,
+          102,
+          62,
+          55,
+          156,
+          138,
+          56,
+          119,
+          0
+        ]
+      },
+      {
+        "word": "solar",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈoʊlɚ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          57,
+          135,
+          54,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "financing",
+        "source": "inflected_lexicon_stem",
+        "ipa": "faɪnˈænsɪŋ",
+        "kokoro_token_ids": [
+          0,
+          48,
+          43,
+          102,
+          56,
+          156,
+          72,
+          56,
+          61,
+          102,
+          112,
+          0
+        ]
+      },
+      {
+        "word": "schedule",
+        "source": "common_english_ipa",
+        "ipa": "skˈɛʤuːl",
+        "kokoro_token_ids": [
+          0,
+          61,
+          53,
+          156,
+          86,
+          82,
+          63,
+          158,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "with",
+        "source": "common_english_ipa",
+        "ipa": "wɪð",
+        "kokoro_token_ids": [
+          0,
+          65,
+          102,
+          81,
+          0
+        ]
+      },
+      {
+        "word": "integer",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɪntɪʤɚ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          102,
+          56,
+          62,
+          102,
+          82,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "zar",
+        "source": "south_african_lexicon",
+        "ipa": "ˈzɑːɹ",
+        "kokoro_token_ids": [
+          0,
+          68,
+          156,
+          69,
+          158,
+          123,
+          0
+        ]
+      },
+      {
+        "word": "cents",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈɛnts",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          86,
+          56,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "live",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "lˈaɪv",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          43,
+          102,
+          64,
+          0
+        ]
+      },
+      {
+        "word": "amortization",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɐmˌɔːɹɾᵻzˈeɪʃən",
+        "kokoro_token_ids": [
+          0,
+          70,
+          55,
+          157,
+          76,
+          158,
+          123,
+          125,
+          177,
+          68,
+          156,
+          47,
+          102,
+          131,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "next",
+        "source": "common_english_ipa",
+        "ipa": "nˈɛkst",
+        "kokoro_token_ids": [
+          0,
+          56,
+          156,
+          86,
+          53,
+          61,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "we",
+        "source": "common_english_ipa",
+        "ipa": "wiː",
+        "kokoro_token_ids": [
+          0,
+          65,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "switch",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "swˈɪʧ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          65,
+          156,
+          102,
+          133,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "daylight",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈeɪlaɪt",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          47,
+          102,
+          54,
+          43,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "ivory",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈaɪvɚɹi",
+        "kokoro_token_ids": [
+          0,
+          156,
+          43,
+          102,
+          64,
+          85,
+          123,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "inspect",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɪnspˈɛkt",
+        "kokoro_token_ids": [
+          0,
+          102,
+          56,
+          61,
+          58,
+          156,
+          86,
+          53,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "the",
+        "source": "common_english_ipa",
+        "ipa": "ðə",
+        "kokoro_token_ids": [
+          0,
+          81,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "validated",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "vˈælᵻdˌeɪɾᵻd",
+        "kokoro_token_ids": [
+          0,
+          64,
+          156,
+          72,
+          54,
+          177,
+          46,
+          157,
+          47,
+          102,
+          125,
+          177,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "json",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʤˈeɪsˈɑːn",
+        "kokoro_token_ids": [
+          0,
+          82,
+          156,
+          47,
+          102,
+          61,
+          156,
+          69,
+          158,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "schema",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "skˈiːmə",
+        "kokoro_token_ids": [
+          0,
+          61,
+          53,
+          156,
+          51,
+          158,
+          55,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "then",
+        "source": "common_english_ipa",
+        "ipa": "ðˈɛn",
+        "kokoro_token_ids": [
+          0,
+          81,
+          156,
+          86,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "open",
+        "source": "common_english_ipa",
+        "ipa": "ˈoʊpən",
+        "kokoro_token_ids": [
+          0,
+          156,
+          57,
+          135,
+          58,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "the",
+        "source": "common_english_ipa",
+        "ipa": "ðə",
+        "kokoro_token_ids": [
+          0,
+          81,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "accessibility",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "æksˌɛsəbˈɪlᵻɾi",
+        "kokoro_token_ids": [
+          0,
+          72,
+          53,
+          61,
+          157,
+          86,
+          61,
+          83,
+          44,
+          156,
+          102,
+          54,
+          177,
+          125,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "audit",
+        "source": "common_english_ipa",
+        "ipa": "ˈɔːdɪt",
+        "kokoro_token_ids": [
+          0,
+          156,
+          76,
+          158,
+          46,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "drawer",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dɹˈɔːɹ",
+        "kokoro_token_ids": [
+          0,
+          46,
+          123,
+          156,
+          76,
+          158,
+          123,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "verify",
+        "source": "common_english_ipa",
+        "ipa": "vˈɛɹᵻfˌaɪ",
+        "kokoro_token_ids": [
+          0,
+          64,
+          156,
+          86,
+          123,
+          177,
+          48,
+          157,
+          43,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "100",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "wˈʌnhˈʌndɹɪd",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          138,
+          56,
+          50,
+          156,
+          138,
+          56,
+          46,
+          123,
+          102,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "percent",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pɚsˈɛnt",
+        "kokoro_token_ids": [
+          0,
+          58,
+          85,
+          61,
+          156,
+          86,
+          56,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "wcag",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈʌbəljˌuːkˈæɡ",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          138,
+          44,
+          83,
+          54,
+          52,
+          157,
+          63,
+          158,
+          53,
+          156,
+          72,
+          92,
+          0
+        ]
+      },
+      {
+        "word": "2",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "2",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "aaa",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˌeɪˌeɪˈeɪ",
+        "kokoro_token_ids": [
+          0,
+          157,
+          47,
+          102,
+          157,
+          47,
+          102,
+          156,
+          47,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "contrast",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kˈɑːntɹæst",
+        "kokoro_token_ids": [
+          0,
+          53,
+          156,
+          69,
+          158,
+          56,
+          62,
+          123,
+          72,
+          61,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "finally",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "fˈaɪnəli",
+        "kokoro_token_ids": [
+          0,
+          48,
+          156,
+          43,
+          102,
+          56,
+          83,
+          54,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "we",
+        "source": "common_english_ipa",
+        "ipa": "wiː",
+        "kokoro_token_ids": [
+          0,
+          65,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "preview",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pɹˈiːvjuː",
+        "kokoro_token_ids": [
+          0,
+          58,
+          123,
+          156,
+          51,
+          158,
+          64,
+          52,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "responsive",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɹᵻspˈɑːnsɪv",
+        "kokoro_token_ids": [
+          0,
+          123,
+          177,
+          61,
+          58,
+          156,
+          69,
+          158,
+          56,
+          61,
+          102,
+          64,
+          0
+        ]
+      },
+      {
+        "word": "tablet",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈæblət",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          72,
+          44,
+          54,
+          83,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "mobile",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "mˈoʊbəl",
+        "kokoro_token_ids": [
+          0,
+          55,
+          156,
+          57,
+          135,
+          44,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "viewports",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "vjˈuːpɔːɹts",
+        "kokoro_token_ids": [
+          0,
+          64,
+          52,
+          156,
+          63,
+          158,
+          58,
+          76,
+          158,
+          123,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "export",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛkspɔːɹt",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          53,
+          61,
+          58,
+          76,
+          158,
+          123,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "react",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɹɪˈækt",
+        "kokoro_token_ids": [
+          0,
+          123,
+          102,
+          156,
+          72,
+          53,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "w3c",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈʌbəljˌuː θɹˈiː sˈiː",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          138,
+          44,
+          83,
+          54,
+          52,
+          157,
+          63,
+          158,
+          16,
+          119,
+          123,
+          156,
+          51,
+          158,
+          16,
+          61,
+          156,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "json",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʤˈeɪsˈɑːn",
+        "kokoro_token_ids": [
+          0,
+          82,
+          156,
+          47,
+          102,
+          61,
+          156,
+          69,
+          158,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "tokens",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈoʊkənz",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          57,
+          135,
+          53,
+          83,
+          56,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "review",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɹᵻvjˈuː",
+        "kokoro_token_ids": [
+          0,
+          123,
+          177,
+          64,
+          52,
+          156,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "keyboard",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kˈiːbɔːɹd",
+        "kokoro_token_ids": [
+          0,
+          53,
+          156,
+          51,
+          158,
+          44,
+          76,
+          158,
+          123,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "shortcuts",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʃˈɔːɹtkʌts",
+        "kokoro_token_ids": [
+          0,
+          131,
+          156,
+          76,
+          158,
+          123,
+          62,
+          53,
+          138,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "validate",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "vˈælᵻdˌeɪt",
+        "kokoro_token_ids": [
+          0,
+          64,
+          156,
+          72,
+          54,
+          177,
+          46,
+          157,
+          47,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "loading",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "lˈoʊdɪŋ",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          57,
+          135,
+          46,
+          102,
+          112,
+          0
+        ]
+      },
+      {
+        "word": "error",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛɹɚ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          123,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "empty",
+        "source": "common_english_ipa",
+        "ipa": "ˈɛmpti",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          55,
+          58,
+          62,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "workspace",
+        "source": "common_english_ipa",
+        "ipa": "wˈɜːkspeɪs",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          87,
+          158,
+          53,
+          61,
+          58,
+          47,
+          102,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "states",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "stˈeɪts",
+        "kokoro_token_ids": [
+          0,
+          61,
+          62,
+          156,
+          47,
+          102,
+          62,
+          61,
+          0
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "NEEDS_USER_DECISION",
+    "passed_all_gates": false,
+    "min_adherence_target": 85.0,
+    "auto_retry_performed": false,
+    "wav_output_path": "/home/v/Projects/L1_core_platform/pc_genui_studio_web/docs/ga-evidence/walkthrough_narration.wav",
+    "synthesis": {
+      "status": "success",
+      "sample_rate_hz": 24000,
+      "duration_sec": 39.611,
+      "engine_resolved": "kokoro_onnx",
+      "turns": [
+        {
+          "turn_index": 0,
+          "speaker": "SPEAKER",
+          "voice_id": "bf_emma",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 0,
+          "end_ms": 6550,
+          "duration_ms": 6550,
+          "clean_text": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench."
+        },
+        {
+          "turn_index": 1,
+          "speaker": "SPEAKER",
+          "voice_id": "bf_emma",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 6970,
+          "end_ms": 15266,
+          "duration_ms": 8296,
+          "clean_text": "We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization."
+        },
+        {
+          "turn_index": 2,
+          "speaker": "SPEAKER",
+          "voice_id": "bf_emma",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [
+            "auto:inhale"
+          ],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 15686,
+          "end_ms": 27752,
+          "duration_ms": 12066,
+          "clean_text": "Next, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast."
+        },
+        {
+          "turn_index": 3,
+          "speaker": "SPEAKER",
+          "voice_id": "bf_emma",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 28172,
+          "end_ms": 39612,
+          "duration_ms": 11440,
+          "clean_text": "Finally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states."
+        }
+      ]
+    },
+    "subtitles": {
+      "cue_count": 10,
+      "srt_output_path": "/home/v/Projects/L1_core_platform/pc_genui_studio_web/docs/ga-evidence/walkthrough_narrated.srt",
+      "vtt_output_path": "/home/v/Projects/L1_core_platform/pc_genui_studio_web/docs/ga-evidence/walkthrough_narrated.vtt",
+      "broadcast_validation": {
+        "passed": true,
+        "max_observed_cps": 18.32,
+        "mean_observed_cps": 12.06,
+        "violation_count": 0
+      }
+    },
+    "stt": {
+      "status": "success",
+      "transcript": "Welcome to PyCentric Gen UI Studio GA 1.0, our Enterprise Generative UI Workbench. We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer czar sense and live amortization. Next we switch to Daylight Ivory, and inspect the validated JSON schema. Then open the Accessibility Audit Draw to verify 100% WCAG 2.2 AAA contrast. Finally we preview Responsive Tablet and Mobile Viewports. Export React and W3C JSON tokens. Review keyboard shortcuts, and validate loading error and empty workspace states.",
+      "stt_engine_resolved": "faster_whisper_small",
+      "segments": [
+        {
+          "text": "Welcome to PyCentric Gen UI Studio GA 1.0, our Enterprise Generative UI Workbench.",
+          "start_ms": 0,
+          "end_ms": 6280,
+          "confidence": 0.84
+        },
+        {
+          "text": "We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer",
+          "start_ms": 6940,
+          "end_ms": 13000,
+          "confidence": 0.874
+        },
+        {
+          "text": "czar sense and live amortization.",
+          "start_ms": 13000,
+          "end_ms": 15020,
+          "confidence": 0.766
+        },
+        {
+          "text": "Next we switch to Daylight Ivory, and inspect the validated JSON schema.",
+          "start_ms": 15640,
+          "end_ms": 20360,
+          "confidence": 0.929
+        },
+        {
+          "text": "Then open the Accessibility Audit Draw to verify 100% WCAG 2.2 AAA contrast.",
+          "start_ms": 21020,
+          "end_ms": 27360,
+          "confidence": 0.855
+        },
+        {
+          "text": "Finally we preview Responsive Tablet and Mobile Viewports.",
+          "start_ms": 27360,
+          "end_ms": 31160,
+          "confidence": 0.813
+        },
+        {
+          "text": "Export React and W3C JSON tokens.",
+          "start_ms": 31680,
+          "end_ms": 34500,
+          "confidence": 0.809
+        },
+        {
+          "text": "Review keyboard shortcuts, and validate loading error and empty workspace states.",
+          "start_ms": 35160,
+          "end_ms": 39340,
+          "confidence": 0.942
+        }
+      ]
+    },
+    "score": {
+      "adherence_score": 70.73,
+      "wer": 0.2927,
+      "cer": 0.0679,
+      "total_reference_words": 82,
+      "correct_words": 59,
+      "substitutions": 22,
+      "deletions": 1,
+      "insertions": 1,
+      "wrylies_detected": [],
+      "statutory_compliance_passed": true,
+      "statutory_findings": {},
+      "alignment_diff": [
+        {
+          "type": "equal",
+          "expected": [
+            "Welcome",
+            "to",
+            "PyCentric"
+          ],
+          "actual": [
+            "Welcome",
+            "to",
+            "PyCentric"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "Gen"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "GenUI"
+          ],
+          "actual": [
+            "UI"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "Studio",
+            "GA",
+            "1.0,",
+            "our"
+          ],
+          "actual": [
+            "Studio",
+            "GA",
+            "1.0,",
+            "our"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "enterprise",
+            "generative"
+          ],
+          "actual": [
+            "Enterprise",
+            "Generative"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "UI"
+          ],
+          "actual": [
+            "UI"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "workbench."
+          ],
+          "actual": [
+            "Workbench."
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "We",
+            "start",
+            "in",
+            "Obsidian",
+            "Dark",
+            "mode,",
+            "synthesizing",
+            "a",
+            "48-month",
+            "solar",
+            "financing",
+            "schedule",
+            "with",
+            "integer"
+          ],
+          "actual": [
+            "We",
+            "start",
+            "in",
+            "Obsidian",
+            "Dark",
+            "mode,",
+            "synthesizing",
+            "a",
+            "48-month",
+            "solar",
+            "financing",
+            "schedule",
+            "with",
+            "integer"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "ZAR",
+            "cents"
+          ],
+          "actual": [
+            "czar",
+            "sense"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and",
+            "live",
+            "amortization."
+          ],
+          "actual": [
+            "and",
+            "live",
+            "amortization."
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Next,"
+          ],
+          "actual": [
+            "Next"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "we",
+            "switch",
+            "to",
+            "Daylight"
+          ],
+          "actual": [
+            "we",
+            "switch",
+            "to",
+            "Daylight"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Ivory"
+          ],
+          "actual": [
+            "Ivory,"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and",
+            "inspect",
+            "the",
+            "validated",
+            "JSON"
+          ],
+          "actual": [
+            "and",
+            "inspect",
+            "the",
+            "validated",
+            "JSON"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "schema,",
+            "then"
+          ],
+          "actual": [
+            "schema.",
+            "Then"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "open",
+            "the",
+            "Accessibility",
+            "Audit"
+          ],
+          "actual": [
+            "open",
+            "the",
+            "Accessibility",
+            "Audit"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "drawer"
+          ],
+          "actual": [
+            "Draw"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "to",
+            "verify"
+          ],
+          "actual": [
+            "to",
+            "verify"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "100"
+          ],
+          "actual": [
+            "100%"
+          ]
+        },
+        {
+          "type": "delete",
+          "expected": [
+            "percent"
+          ],
+          "actual": []
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "WCAG",
+            "2.2",
+            "AAA",
+            "contrast."
+          ],
+          "actual": [
+            "WCAG",
+            "2.2",
+            "AAA",
+            "contrast."
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Finally,"
+          ],
+          "actual": [
+            "Finally"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "we",
+            "preview"
+          ],
+          "actual": [
+            "we",
+            "preview"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "responsive",
+            "tablet"
+          ],
+          "actual": [
+            "Responsive",
+            "Tablet"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and"
+          ],
+          "actual": [
+            "and"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "mobile",
+            "viewports,",
+            "export"
+          ],
+          "actual": [
+            "Mobile",
+            "Viewports.",
+            "Export"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "React",
+            "and",
+            "W3C",
+            "JSON"
+          ],
+          "actual": [
+            "React",
+            "and",
+            "W3C",
+            "JSON"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "tokens,",
+            "review"
+          ],
+          "actual": [
+            "tokens.",
+            "Review"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "keyboard",
+            "shortcuts,",
+            "and",
+            "validate"
+          ],
+          "actual": [
+            "keyboard",
+            "shortcuts,",
+            "and",
+            "validate"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "loading,",
+            "error,"
+          ],
+          "actual": [
+            "loading",
+            "error"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and",
+            "empty",
+            "workspace",
+            "states."
+          ],
+          "actual": [
+            "and",
+            "empty",
+            "workspace",
+            "states."
+          ]
+        }
+      ],
+      "normalized_reference": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench. We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization. Next, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast. Finally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states.",
+      "normalized_hypothesis": "Welcome to PyCentric Gen UI Studio GA 1.0, our Enterprise Generative UI Workbench. We start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer czar sense and live amortization. Next we switch to Daylight Ivory, and inspect the validated JSON schema. Then open the Accessibility Audit Draw to verify 100% WCAG 2.2 AAA contrast. Finally we preview Responsive Tablet and Mobile Viewports. Export React and W3C JSON tokens. Review keyboard shortcuts, and validate loading error and empty workspace states."
+    },
+    "audio_quality_audit": {
+      "duration_sec": 39.611,
+      "sample_rate_hz": 24000,
+      "num_samples": 950666,
+      "clipping_ratio": 0.0,
+      "clipped_samples": 0,
+      "dropout_count": 1,
+      "dropout_duration_sec": 0.6,
+      "rms_jump_count": 63,
+      "integrated_lufs": -20.83,
+      "dc_offset": -2e-05,
+      "quality_score": 60.0,
+      "is_acceptable": false,
+      "issues": [
+        "Sudden gain fluctuations detected: 63 abrupt RMS jumps (> 18 dB).",
+        "Sub-10ms transient clicks or chunk-boundary discontinuities detected: 115 instances."
+      ],
+      "transient_click_count": 115,
+      "plosive_pop_count": 0,
+      "presence_ratio_db": -7.75,
+      "sibilance_centroid_hz": 5219.0
+    },
+    "custom_dictionary_applied": {},
+    "recommended_dictionary_entries": {
+      "genui": "ʤˈɛnuːi",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "generative": "ʤˈɛnɚɹətˌɪv",
+      "workbench": "wˈɜːkbɛnʧ",
+      "zar": "ˈzɑːɹ",
+      "cents": "sˈɛnts",
+      "next": "nˈɛkst",
+      "ivory": "ˈaɪvɚɹi",
+      "schema": "skˈiːmə",
+      "then": "ðˈɛn",
+      "drawer": "dɹˈɔːɹ",
+      "percent": "pɚsˈɛnt",
+      "finally": "fˈaɪnəli",
+      "responsive": "ɹᵻspˈɑːnsɪv",
+      "tablet": "tˈæblət",
+      "mobile": "mˈoʊbəl",
+      "viewports": "vjˈuːpɔːɹts",
+      "export": "ˈɛkspɔːɹt",
+      "tokens": "tˈoʊkənz",
+      "review": "ɹᵻvjˈuː",
+      "loading": "lˈoʊdɪŋ",
+      "error": "ˈɛɹɚ"
+    },
+    "user_decision_prompt": "Script adherence (70.73%) is below 85.0% or statutory compliance failed (True). Apply `recommended_dictionary_entries` via `--entry`, switch `--cadence deliberate`, or re-run with `--auto-retry`."
+  },
+  "preset_export": {
+    "id": "custom_studio_pipeline",
+    "title": "CIP Voice Studio Pipeline Script",
+    "domain": "Custom Conversational Flow",
+    "language": "en-GB",
+    "script": "Welcome to PyCentric GenUI Studio GA 1.0, our enterprise generative UI workbench.\nWe start in Obsidian Dark mode, synthesizing a 48-month solar financing schedule with integer ZAR cents and live amortization.\nNext, we switch to Daylight Ivory and inspect the validated JSON schema, then open the Accessibility Audit drawer to verify 100 percent WCAG 2.2 AAA contrast.\nFinally, we preview responsive tablet and mobile viewports, export React and W3C JSON tokens, review keyboard shortcuts, and validate loading, error, and empty workspace states.\n",
+    "mandatory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "expected_wrylies": []
+  }
+}
