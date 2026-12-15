@@ -215,6 +215,9 @@ export function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', config.theme);
+    document
+      .querySelector('meta[name="color-scheme"]')
+      ?.setAttribute('content', config.theme === 'light' ? 'light' : 'dark');
     root.setAttribute('data-density', config.density);
     root.setAttribute('data-radius', config.radius);
     root.setAttribute('data-accent', config.accent);
